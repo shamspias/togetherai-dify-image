@@ -1,0 +1,51 @@
+credentials_for_provider:
+  api_key:
+    help:
+      en_US: Get your API key from Together AI
+      bn: Together AI থেকে আপনার API কী পান
+      ru: Получите ваш API ключ от Together AI
+      zh_Hans: 从 Together AI 获取你的 API key
+      ja_JP: Together AIからAPIキーを取得
+      pt_BR: Obtenha sua chave de API do Together AI
+    label:
+      en_US: API Key
+      bn: API কী
+      ru: API Ключ
+      zh_Hans: API Key
+      ja_JP: APIキー
+      pt_BR: Chave API
+    placeholder:
+      en_US: Please input your API key
+      bn: আপনার API কী লিখুন
+      ru: Пожалуйста, введите ваш API ключ
+      zh_Hans: 请输入你的 API key
+      ja_JP: APIキーを入力してください
+      pt_BR: Por favor, insira sua chave API
+    required: true
+    type: secret-input
+    url: https://api.together.xyz/settings/api-keys
+extra:
+  python:
+    source: provider/togetherai.py
+identity:
+  author: shamspias
+  description:
+    en_US: Together AI image generation using FLUX.1 models
+    bn: FLUX.1 মডেল ব্যবহার করে Together AI ইমেজ জেনারেশন
+    ru: Генерация изображений Together AI с использованием моделей FLUX.1
+    zh_Hans: 使用 FLUX.1 模型的 Together AI 图像生成
+    ja_JP: FLUX.1モデルを使用したTogether AI画像生成
+    pt_BR: Geração de imagens Together AI usando modelos FLUX.1
+  icon: icon.svg
+  label:
+    en_US: Together AI Image
+    bn: Together AI ইমেজ
+    ru: Together AI Изображение
+    zh_Hans: Together AI 图像
+    ja_JP: Together AI 画像
+    pt_BR: Together AI Imagem
+  name: togetherai
+  tags:
+    - image
+tools:
+  - tools/text2image.yaml
