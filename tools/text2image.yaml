@@ -1,0 +1,237 @@
+description:
+  human:
+    en_US: Generate images from text using Together AI FLUX.1 models
+    bn: Together AI FLUX.1 মডেল ব্যবহার করে টেক্সট থেকে ইমেজ তৈরি করুন
+    ru: Генерация изображений из текста с помощью моделей Together AI FLUX.1
+    zh_Hans: 使用 Together AI FLUX.1 模型从文本生成图像
+    ja_JP: Together AI FLUX.1モデルを使用してテキストから画像を生成
+    pt_BR: Gerar imagens a partir de texto usando modelos Together AI FLUX.1
+  llm: A tool for generating images from text prompts using Together AI FLUX.1 models
+extra:
+  python:
+    source: tools/text2image.py
+identity:
+  author: shamspias
+  label:
+    en_US: Together AI Image Generator
+    bn: Together AI ইমেজ জেনারেটর
+    ru: Генератор изображений Together AI
+    zh_Hans: Together AI 图像生成器
+    ja_JP: Together AI 画像ジェネレーター
+    pt_BR: Gerador de Imagens Together AI
+  name: togetherai_text2image
+parameters:
+  - form: llm
+    human_description:
+      en_US: Text description of the image to generate
+      bn: তৈরি করার জন্য ইমেজের টেক্সট বর্ণনা
+      ru: Текстовое описание изображения для генерации
+      zh_Hans: 要生成的图像的文本描述
+      ja_JP: 生成する画像のテキスト説明
+      pt_BR: Descrição de texto da imagem a ser gerada
+    label:
+      en_US: Prompt
+      bn: প্রম্পট
+      ru: Запрос
+      zh_Hans: 提示词
+      ja_JP: プロンプト
+      pt_BR: Prompt
+    llm_description: Detailed text description of the image you want to generate
+    name: prompt
+    required: true
+    type: string
+  - default: black-forest-labs/FLUX.1-schnell
+    form: form
+    human_description:
+      en_US: The FLUX.1 model to use for image generation
+      bn: ইমেজ জেনারেশনের জন্য ব্যবহার করার FLUX.1 মডেল
+      ru: Модель FLUX.1 для генерации изображений
+      zh_Hans: 用于图像生成的 FLUX.1 模型
+      ja_JP: 画像生成に使用するFLUX.1モデル
+      pt_BR: O modelo FLUX.1 a ser usado para geração de imagens
+    label:
+      en_US: Model
+      bn: মডেল
+      ru: Модель
+      zh_Hans: 模型
+      ja_JP: モデル
+      pt_BR: Modelo
+    llm_description: The FLUX.1 model to use for image generation
+    name: model
+    options:
+      - label:
+          en_US: FLUX.1 Schnell (Fast & Cheap)
+          bn: FLUX.1 Schnell (দ্রুত এবং সস্তা)
+          ru: FLUX.1 Schnell (Быстро и дешево)
+          zh_Hans: FLUX.1 Schnell (快速且便宜)
+          ja_JP: FLUX.1 Schnell (高速で安価)
+          pt_BR: FLUX.1 Schnell (Rápido e Barato)
+        value: black-forest-labs/FLUX.1-schnell
+      - label:
+          en_US: FLUX.1 Schnell Free
+          bn: FLUX.1 Schnell ফ্রি
+          ru: FLUX.1 Schnell Бесплатно
+          zh_Hans: FLUX.1 Schnell 免费
+          ja_JP: FLUX.1 Schnell 無料
+          pt_BR: FLUX.1 Schnell Grátis
+        value: black-forest-labs/FLUX.1-schnell-Free
+      - label:
+          en_US: FLUX.1 Dev
+          bn: FLUX.1 Dev
+          ru: FLUX.1 Dev
+          zh_Hans: FLUX.1 Dev
+          ja_JP: FLUX.1 Dev
+          pt_BR: FLUX.1 Dev
+        value: black-forest-labs/FLUX.1-dev
+      - label:
+          en_US: FLUX.1 Dev LoRA
+          bn: FLUX.1 Dev LoRA
+          ru: FLUX.1 Dev LoRA
+          zh_Hans: FLUX.1 Dev LoRA
+          ja_JP: FLUX.1 Dev LoRA
+          pt_BR: FLUX.1 Dev LoRA
+        value: black-forest-labs/FLUX.1-dev-lora
+      - label:
+          en_US: FLUX.1 Pro (Best Quality)
+          bn: FLUX.1 Pro (সেরা মান)
+          ru: FLUX.1 Pro (Лучшее качество)
+          zh_Hans: FLUX.1 Pro (最佳质量)
+          ja_JP: FLUX.1 Pro (最高品質)
+          pt_BR: FLUX.1 Pro (Melhor Qualidade)
+        value: black-forest-labs/FLUX.1-pro
+      - label:
+          en_US: FLUX.1 Krea Dev
+          bn: FLUX.1 Krea Dev
+          ru: FLUX.1 Krea Dev
+          zh_Hans: FLUX.1 Krea Dev
+          ja_JP: FLUX.1 Krea Dev
+          pt_BR: FLUX.1 Krea Dev
+        value: black-forest-labs/FLUX.1-krea-dev
+      - label:
+          en_US: FLUX.1 Kontext Dev
+          bn: FLUX.1 Kontext Dev
+          ru: FLUX.1 Kontext Dev
+          zh_Hans: FLUX.1 Kontext Dev
+          ja_JP: FLUX.1 Kontext Dev
+          pt_BR: FLUX.1 Kontext Dev
+        value: black-forest-labs/FLUX.1-kontext-dev
+      - label:
+          en_US: FLUX.1 Kontext Max (Best Multi-Modal)
+          bn: FLUX.1 Kontext Max (সেরা মাল্টি-মোডাল)
+          ru: FLUX.1 Kontext Max (Лучший мультимодальный)
+          zh_Hans: FLUX.1 Kontext Max (最佳多模态)
+          ja_JP: FLUX.1 Kontext Max (最高のマルチモーダル)
+          pt_BR: FLUX.1 Kontext Max (Melhor Multi-Modal)
+        value: black-forest-labs/FLUX.1-kontext-max
+    required: true
+    type: select
+  - default: 10
+    form: form
+    human_description:
+      en_US: Number of inference steps (4-50)
+      bn: ইনফারেন্স ধাপের সংখ্যা (4-50)
+      ru: Количество шагов вывода (4-50)
+      zh_Hans: 推理步数 (4-50)
+      ja_JP: 推論ステップ数 (4-50)
+      pt_BR: Número de etapas de inferência (4-50)
+    label:
+      en_US: Steps
+      bn: ধাপ
+      ru: Шаги
+      zh_Hans: 步数
+      ja_JP: ステップ
+      pt_BR: Etapas
+    llm_description: Number of inference steps for image generation
+    max: 50
+    min: 4
+    name: steps
+    required: false
+    type: number
+  - default: 1
+    form: form
+    human_description:
+      en_US: Number of images to generate (1-4)
+      bn: তৈরি করার জন্য ইমেজের সংখ্যা (1-4)
+      ru: Количество изображений для генерации (1-4)
+      zh_Hans: 要生成的图像数量 (1-4)
+      ja_JP: 生成する画像数 (1-4)
+      pt_BR: Número de imagens a gerar (1-4)
+    label:
+      en_US: Number of Images
+      bn: ইমেজের সংখ্যা
+      ru: Количество изображений
+      zh_Hans: 图像数量
+      ja_JP: 画像数
+      pt_BR: Número de Imagens
+    llm_description: Number of images to generate
+    max: 4
+    min: 1
+    name: n
+    required: false
+    type: number
+  - default: 1024
+    form: form
+    human_description:
+      en_US: Image width in pixels
+      bn: পিক্সেলে ইমেজের প্রস্থ
+      ru: Ширина изображения в пикселях
+      zh_Hans: 图像宽度（像素）
+      ja_JP: 画像の幅（ピクセル）
+      pt_BR: Largura da imagem em pixels
+    label:
+      en_US: Width
+      bn: প্রস্থ
+      ru: Ширина
+      zh_Hans: 宽度
+      ja_JP: 幅
+      pt_BR: Largura
+    llm_description: Width of the generated image in pixels
+    max: 2048
+    min: 256
+    name: width
+    required: false
+    type: number
+  - default: 1024
+    form: form
+    human_description:
+      en_US: Image height in pixels
+      bn: পিক্সেলে ইমেজের উচ্চতা
+      ru: Высота изображения в пикселях
+      zh_Hans: 图像高度（像素）
+      ja_JP: 画像の高さ（ピクセル）
+      pt_BR: Altura da imagem em pixels
+    label:
+      en_US: Height
+      bn: উচ্চতা
+      ru: Высота
+      zh_Hans: 高度
+      ja_JP: 高さ
+      pt_BR: Altura
+    llm_description: Height of the generated image in pixels
+    max: 2048
+    min: 256
+    name: height
+    required: false
+    type: number
+  - default: 0
+    form: form
+    human_description:
+      en_US: Random seed for reproducibility (0 for random)
+      bn: পুনরুত্পাদনযোগ্যতার জন্য র্যান্ডম সিড (0 র্যান্ডমের জন্য)
+      ru: Случайное зерно для воспроизводимости (0 для случайного)
+      zh_Hans: 用于重现的随机种子（0 表示随机）
+      ja_JP: 再現性のためのランダムシード（0でランダム）
+      pt_BR: Semente aleatória para reprodutibilidade (0 para aleatório)
+    label:
+      en_US: Seed
+      bn: সিড
+      ru: Зерно
+      zh_Hans: 种子
+      ja_JP: シード
+      pt_BR: Semente
+    llm_description: Random seed for reproducible results
+    max: 2147483647
+    min: 0
+    name: seed
+    required: false
+    type: number
