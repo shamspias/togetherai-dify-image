@@ -1,0 +1,39 @@
+author: shamspias
+created_at: '2025-10-16T00:00:00.000000000Z'
+description:
+  en_US: Together AI image generation using FLUX.1 models
+  bn: FLUX.1 মডেল ব্যবহার করে Together AI ইমেজ জেনারেশন
+  ru: Генерация изображений Together AI с использованием моделей FLUX.1
+  zh_Hans: 使用 FLUX.1 模型的 Together AI 图像生成
+  ja_JP: FLUX.1モデルを使用したTogether AI画像生成
+  pt_BR: Geração de imagens Together AI usando modelos FLUX.1
+icon: icon.svg
+label:
+  en_US: Together AI Image
+  bn: Together AI ইমেজ
+  ru: Together AI Изображение
+  zh_Hans: Together AI 图像
+  ja_JP: Together AI 画像
+  pt_BR: Together AI Imagem
+meta:
+  arch:
+    - amd64
+    - arm64
+  runner:
+    entrypoint: main
+    language: python
+    version: '3.12'
+  version: 0.0.1
+name: togetherai
+plugins:
+  tools:
+    - provider/togetherai.yaml
+resource:
+  memory: 1048576
+  permission:
+    tool:
+      enabled: true
+tags:
+  - image
+type: plugin
+version: 0.0.1
