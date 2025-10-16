@@ -33,6 +33,8 @@ class TogetherAIImageTool(Tool):
             width = tool_parameters.get("width", 1024)
             height = tool_parameters.get("height", 1024)
             seed = tool_parameters.get("seed", 0)
+            image_loras = tool_parameters.get("image_loras", "")
+            condition_image = tool_parameters.get("condition_image", "")
 
             if not prompt:
                 yield self.create_text_message("Prompt is required.")
@@ -51,6 +53,38 @@ class TogetherAIImageTool(Tool):
             # Add seed if not 0 (random)
             if seed > 0:
                 gen_params["seed"] = seed
+
+            # Handle LoRA models - require image_loras parameter
+            if "lora" in model.lower():
+                if not image_loras:
+                    yield self.create_text_message(
+                        "LoRA models require 'image_loras' parameter. "
+                        "Please provide LoRA specifications (e.g., 'my-lora:0.8'). "
+                        "If you don't have a specific LoRA, try using FLUX.1 Dev instead."
+                    )
+                    return
+                # Parse image_loras - expect format like "lora_name:weight"
+                # Convert to array format that Together AI expects
+                loras = []
+                for lora_spec in image_loras.split(","):
+                    lora_spec = lora_spec.strip()
+                    if ":" in lora_spec:
+                        name, weight = lora_spec.split(":", 1)
+                        loras.append({"path": name.strip(), "scale": float(weight.strip())})
+                    else:
+                        loras.append({"path": lora_spec, "scale": 1.0})
+                gen_params["image_loras"] = loras
+
+            # Handle Kontext models - require condition_image parameter
+            if "kontext" in model.lower():
+                if not condition_image:
+                    yield self.create_text_message(
+                        "Kontext models require 'condition_image' parameter. "
+                        "Please provide a reference image URL. "
+                        "If you don't have a reference image, try using FLUX.1 Dev or FLUX.1 Pro instead."
+                    )
+                    return
+                gen_params["condition_image"] = condition_image
 
             # Generate images
             response = client.images.generate(**gen_params)
@@ -74,4 +108,18 @@ class TogetherAIImageTool(Tool):
             yield self.create_text_message(
                 "Together AI SDK is not installed. Please install it using: pip install together")
         except Exception as e:
-            yield self.create_text_message(f"Error generating image: {str(e)}")
+            error_message = str(e)
+
+            # Provide helpful error messages for common issues
+            if "image_loras" in error_message:
+                yield self.create_text_message(
+                    f"LoRA parameter error: {error_message}\n\n"
+                    "Please provide image_loras parameter for LoRA models, or use a different model like FLUX.1 Dev."
+                )
+            elif "condition_image" in error_message:
+                yield self.create_text_message(
+                    f"Kontext model error: {error_message}\n\n"
+                    "Please provide condition_image URL for Kontext models, or use a different model like FLUX.1 Pro."
+                )
+            else:
+                yield self.create_text_message(f"Error generating image: {error_message}")
