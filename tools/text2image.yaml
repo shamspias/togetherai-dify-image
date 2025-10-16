@@ -235,3 +235,43 @@ parameters:
     name: seed
     required: false
     type: number
+  - default: ''
+    form: form
+    human_description:
+      en_US: LoRA weights for FLUX.1 Dev LoRA model (format - name:weight, e.g., my-lora:0.8)
+      bn: FLUX.1 Dev LoRA মডেলের জন্য LoRA ওয়েট (ফরম্যাট - name:weight)
+      ru: LoRA веса для модели FLUX.1 Dev LoRA (формат - name:weight)
+      zh_Hans: FLUX.1 Dev LoRA 模型的 LoRA 权重（格式 - name:weight）
+      ja_JP: FLUX.1 Dev LoRAモデルのLoRAウェイト（形式 - name:weight）
+      pt_BR: Pesos LoRA para modelo FLUX.1 Dev LoRA (formato - name:weight)
+    label:
+      en_US: Image LoRAs
+      bn: ইমেজ LoRAs
+      ru: LoRA изображения
+      zh_Hans: 图像 LoRAs
+      ja_JP: 画像LoRA
+      pt_BR: LoRAs de Imagem
+    llm_description: LoRA specifications for FLUX.1 Dev LoRA model (only used with FLUX.1-dev-lora model)
+    name: image_loras
+    required: false
+    type: string
+  - default: ''
+    form: form
+    human_description:
+      en_US: Reference image URL for Kontext models (required for FLUX.1 Kontext models)
+      bn: Kontext মডেলের জন্য রেফারেন্স ইমেজ URL (FLUX.1 Kontext মডেলের জন্য প্রয়োজনীয়)
+      ru: URL референсного изображения для моделей Kontext (требуется для моделей FLUX.1 Kontext)
+      zh_Hans: Kontext 模型的参考图像 URL（FLUX.1 Kontext 模型必需）
+      ja_JP: Kontextモデルの参照画像URL（FLUX.1 Kontextモデルに必要）
+      pt_BR: URL da imagem de referência para modelos Kontext (obrigatório para modelos FLUX.1 Kontext)
+    label:
+      en_US: Condition Image URL
+      bn: কন্ডিশন ইমেজ URL
+      ru: URL условного изображения
+      zh_Hans: 条件图像 URL
+      ja_JP: 条件画像URL
+      pt_BR: URL da Imagem de Condição
+    llm_description: Reference image URL for multi-modal Kontext models (only used with FLUX.1-kontext models)
+    name: condition_image
+    required: false
+    type: string
