@@ -7,7 +7,7 @@
 
 **Generate high-quality images from text using FLUX.1 models powered by Together AI**
 
-[English](#english) • [বাংলা](#বাংলা) • [Русский](#русский) • [中文](#中文) • [日本語](#日本語) • [Português](#português)
+[English](#english) • [বাংলা](#বাংলা) • [Русский](#русский) • [Português](#português)
 
 ---
 
@@ -15,7 +15,8 @@
 
 ### Overview
 
-Together AI Image Generator Plugin brings powerful FLUX.1 AI models to Dify. Generate stunning images from text descriptions with state-of-the-art AI technology.
+Together AI Image Generator Plugin brings powerful FLUX.1 AI models to Dify. Generate stunning images from text
+descriptions with state-of-the-art AI technology.
 
 ### Features
 
@@ -49,18 +50,19 @@ Visit [Together AI](https://api.together.xyz/settings/api-keys) and create your 
 Simply add the tool to your workflow or agent and start generating images!
 
 **Example Prompts:**
+
 - "A beautiful sunset over mountains"
 - "Portrait of a cyberpunk character"
 - "Abstract art with vibrant colors"
 
 ### Available Models
 
-| Model | Speed | Quality | Price |
-|-------|-------|---------|-------|
-| FLUX.1 Schnell Free | ⚡⚡⚡ | ⭐⭐ | Free |
-| FLUX.1 Schnell | ⚡⚡⚡ | ⭐⭐⭐ | $0.003 |
-| FLUX.1 Dev | ⚡⚡ | ⭐⭐⭐⭐ | $0.025 |
-| FLUX.1 Pro | ⚡ | ⭐⭐⭐⭐⭐ | $0.050 |
+| Model               | Speed | Quality | Price  |
+|---------------------|-------|---------|--------|
+| FLUX.1 Schnell Free | ⚡⚡⚡   | ⭐⭐      | Free   |
+| FLUX.1 Schnell      | ⚡⚡⚡   | ⭐⭐⭐     | $0.003 |
+| FLUX.1 Dev          | ⚡⚡    | ⭐⭐⭐⭐    | $0.025 |
+| FLUX.1 Pro          | ⚡     | ⭐⭐⭐⭐⭐   | $0.050 |
 
 ### Parameters
 
@@ -83,7 +85,8 @@ Simply add the tool to your workflow or agent and start generating images!
 
 ### সংক্ষিপ্ত বিবরণ
 
-Together AI Image Generator Plugin Dify-তে শক্তিশালী FLUX.1 AI মডেল নিয়ে আসে। অত্যাধুনিক AI প্রযুক্তি দিয়ে টেক্সট বর্ণনা থেকে অসাধারণ ছবি তৈরি করুন।
+Together AI Image Generator Plugin Dify-তে শক্তিশালী FLUX.1 AI মডেল নিয়ে আসে। অত্যাধুনিক AI প্রযুক্তি দিয়ে টেক্সট
+বর্ণনা থেকে অসাধারণ ছবি তৈরি করুন।
 
 ### বৈশিষ্ট্য
 
@@ -105,7 +108,8 @@ Together AI Image Generator Plugin Dify-তে শক্তিশালী FLUX.
 
 ### Обзор
 
-Together AI Image Generator Plugin приносит мощные модели FLUX.1 AI в Dify. Создавайте потрясающие изображения из текстовых описаний с помощью передовых технологий AI.
+Together AI Image Generator Plugin приносит мощные модели FLUX.1 AI в Dify. Создавайте потрясающие изображения из
+текстовых описаний с помощью передовых технологий AI.
 
 ### Возможности
 
@@ -123,55 +127,12 @@ Together AI Image Generator Plugin приносит мощные модели FL
 
 ---
 
-## 中文
-
-### 概述
-
-Together AI Image Generator 插件为 Dify 带来强大的 FLUX.1 AI 模型。使用最先进的 AI 技术从文本描述生成令人惊叹的图像。
-
-### 功能特点
-
-- 🎨 **8个FLUX.1模型** - 从免费到专业品质
-- ⚡ **快速生成** - 几秒内获得图像
-- 🆓 **免费选项** - 使用 FLUX.1 Schnell Free 测试
-- 🎯 **完全控制** - 调整步数、尺寸和种子
-- 🖼️ **批量生成** - 一次创建最多4张图像
-
-### 快速开始
-
-1. 在 [Together AI](https://api.together.xyz/settings/api-keys) 获取 API 密钥
-2. 在 Dify 中安装插件
-3. 使用 API 密钥配置
-
----
-
-## 日本語
-
-### 概要
-
-Together AI Image Generator PluginはDifyに強力なFLUX.1 AIモデルをもたらします。最先端のAI技術でテキスト説明から素晴らしい画像を生成します。
-
-### 機能
-
-- 🎨 **8つのFLUX.1モデル** - 無料からプロ品質まで
-- ⚡ **高速生成** - 数秒で画像を取得
-- 🆓 **無料オプション** - FLUX.1 Schnell Freeでテスト
-- 🎯 **完全制御** - ステップ、サイズ、シードを調整
-- 🖼️ **バッチ生成** - 一度に最大4枚の画像を作成
-
-### クイックスタート
-
-1. [Together AI](https://api.together.xyz/settings/api-keys)でAPIキーを取得
-2. Difyでプラグインをインストール
-3. APIキーで設定
-
----
-
 ## Português
 
 ### Visão Geral
 
-O Together AI Image Generator Plugin traz poderosos modelos FLUX.1 AI para o Dify. Gere imagens impressionantes a partir de descrições de texto com tecnologia AI de ponta.
+O Together AI Image Generator Plugin traz poderosos modelos FLUX.1 AI para o Dify. Gere imagens impressionantes a partir
+de descrições de texto com tecnologia AI de ponta.
 
 ### Recursos
 
@@ -206,10 +167,10 @@ pip install -r requirements.txt
 dify plugin package .
 ```
 
-
 ### Configuration
 
 The plugin requires:
+
 - Together AI API key
 - Python 3.12
 - dify_plugin==0.5.0
@@ -220,6 +181,7 @@ The plugin requires:
 See [PRIVACY.md](PRIVACY.md) for detailed privacy policy.
 
 Key points:
+
 - No data collection beyond generation requests
 - Images not stored permanently
 - API keys encrypted
