@@ -173,8 +173,8 @@ The plugin requires:
 
 - Together AI API key
 - Python 3.12
-- dify_plugin==0.5.0
-- together>=1.5.26
+- dify_plugin==0.7.1
+- together>=2.0.0
 
 ### Privacy & Security
 
